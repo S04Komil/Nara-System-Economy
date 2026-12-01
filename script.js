@@ -609,7 +609,7 @@ window.switchCategory = function(key, title, unitType, navBtnId, sheetName) {
   const prevRankMap = new Map();
 
   // 3. 전년도 순위 비교 맵 생성
-  if (key !== '인구(만명)' && key !== '인구' && targetSeriesData && targetSeriesData.length > 0) {
+  if (targetSeriesData && targetSeriesData.length > 0) {
     const yearKeys = getSortedYearKeys(targetSeriesData);
 
     const validYearKeys = yearKeys.filter(k => {
