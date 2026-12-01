@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", function() {
         { url: API_URL_ARMY_CHANGE, name: "육군 순위 변화 시계열" },
         { url: API_URL_NAVY_CHANGE, name: "해군 순위 변화 시계열" },
         { url: API_URL_AIR_CHANGE, name: "공군 순위 변화 시계열" },
-        { url: API_URL_PAP, name: "인구 시계열 API" }
+        { url: API_URL_POP, name: "인구 시계열 API" }
       ];
 
       // 2. Promise.allSettled를 사용해 개별 요청 실패가 전체 실패로 이어지지 않도록 분기 처리
@@ -578,6 +578,7 @@ window.switchCategory = function(key, title, unitType, navBtnId, sheetName) {
   } else if (key === '1인당GDP') {
     targetSeriesData = globalCapData;
   } else if (key === '인구(만명)' || key === '인구') {
+    targetSeriesData = globalPopData;
     totalBaseVal = worldTotals.pop;
   }
 
@@ -2964,6 +2965,7 @@ const watchPaths = [
   `${FIREBASE_DB_URL}/nara_rank/gdp_per.json`,
   `${FIREBASE_DB_URL}/nara_rank/defence.json`,
   `${FIREBASE_DB_URL}/nara_rank/gdp_per_capita.json`,
+  `${FIREBASE_DB_URL}/nara_rank/capita.json`,
   `${FIREBASE_DB_URL}/nara_rank/army.json`,
   `${FIREBASE_DB_URL}/nara_rank/navy.json`,
   `${FIREBASE_DB_URL}/nara_rank/air.json`
