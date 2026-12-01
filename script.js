@@ -783,9 +783,7 @@ window.switchCategory = function(key, title, unitType, navBtnId, sheetName) {
       rankDisplay = `${rankCounter}.`;
       rankCounter++;
 
-      if (key === '인구(만명)' || key === '인구') {
-        rankDiffHtml = "";
-      } else if (!item.prevRank) {
+      if (!item.prevRank) {
         rankDiffHtml = `<span class="rank-diff new">NEW</span>`;
       } else {
         const diff = item.prevRank - item.currentRank;
