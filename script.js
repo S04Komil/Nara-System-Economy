@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const API_URL_GDP = `${FIREBASE_DB_URL}/nara_rank/gdp_per.json`; // GDP순위
   const API_URL_DEF = `${FIREBASE_DB_URL}/nara_rank/defence.json`; // 국방비순위
   const API_URL_CAP = `${FIREBASE_DB_URL}/nara_rank/gdp_per_capita.json`; // 1인당GDP순위
+  const API_URL_POP = `${FIREBASE_DB_URL}/nara_rank/capita.json`; // 인구순위
   // 기존 시계열 경로 아래에 추가
   const API_URL_ARMY = `${FIREBASE_DB_URL}/nara_military/army.json`; // 육군 실시간 전력
   const API_URL_NAVY = `${FIREBASE_DB_URL}/nara_military/navy.json`; // 해군 실시간 전력
@@ -38,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function() {
   let globalGdpData = []; //GDP순위 시계열 데이터
   let globalDefData = []; //국방비순위 시계열 데이터
   let globalCapData = []; //1인당GDP순위 시계열 데이터
+  let globalPopData = []; //인구순위 시계열 데이터
   let flagMap = new Map(); // 국방비 시계열 국기링크 URL 저장용
   let worldTotals = { gdp: 0, pop: 0, def: 0, cap: 0 };
   let currentSheetYear = 1970;
@@ -90,7 +92,8 @@ document.addEventListener("DOMContentLoaded", function() {
     { url: API_URL, name: "메인 API" },
     { url: API_URL_GDP, name: "GDP 시계열 API" },
     { url: API_URL_DEF, name: "국방비 시계열 API" },
-    { url: API_URL_CAP, name: "1인당 GDP 시계열 API" }
+    { url: API_URL_CAP, name: "1인당 GDP 시계열 API" },
+    { url: API_URL_POP, name: "인구 시계열 API"}
   ];
 
   async function loadMainData() {
@@ -108,7 +111,8 @@ document.addEventListener("DOMContentLoaded", function() {
         { url: API_URL_MILITARY_CHANGE, name: "군사력 순위 변화 시계열" },
         { url: API_URL_ARMY_CHANGE, name: "육군 순위 변화 시계열" },
         { url: API_URL_NAVY_CHANGE, name: "해군 순위 변화 시계열" },
-        { url: API_URL_AIR_CHANGE, name: "공군 순위 변화 시계열" }
+        { url: API_URL_AIR_CHANGE, name: "공군 순위 변화 시계열" },
+        { url: API_URL_PAP, name: "인구 시계열 API" }
       ];
 
       // 2. Promise.allSettled를 사용해 개별 요청 실패가 전체 실패로 이어지지 않도록 분기 처리
@@ -133,6 +137,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const armyChangeRes = getDataOrEmpty(9);  // 👈 추가
       const navyChangeRes = getDataOrEmpty(10); // 👈 추가
       const airChangeRes  = getDataOrEmpty(11); // 👈 추가
+      const popRes = getDataOrEmpty(12);
 
       mainData = Array.isArray(mainRes) ? mainRes : [];
       globalGdpData = Array.isArray(gdpRes) ? gdpRes : [];
@@ -141,6 +146,7 @@ document.addEventListener("DOMContentLoaded", function() {
       globalArmyData = Array.isArray(armyRes) ? armyRes : [];
       globalNavyData = Array.isArray(navyRes) ? navyRes : [];
       globalAirData  = Array.isArray(airRes) ? airRes : [];
+      globalPopData = Array.isArray(popRes) ? popRes : [];
       
       // 💡 2. 가져온 군사력 데이터를 전역 변수에 쏙쏙 대입!
       globalTotalMilitaryData  = Array.isArray(totalMilRes) ? totalMilRes : [];
