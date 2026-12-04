@@ -526,8 +526,6 @@ window.switchCategory = function(key, title, unitType, navBtnId, sheetName) {
 
     if (typeof window.showMyEconomyView === 'function') {
       window.showMyEconomyView();
-    } else if (typeof showMyEconomyView === 'function') {
-      showMyEconomyView();
     }
     return;
   }
@@ -2774,6 +2772,7 @@ if (importForm) {
     }
   });
   showMyEconomyView();
+  checkFirebaseChanges();
 }
 
 // 검색어에 맞게 드롭다운 옵션 필터링
