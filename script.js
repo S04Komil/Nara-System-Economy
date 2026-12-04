@@ -2420,7 +2420,6 @@ function calculateTotalPrice() {
 }
 
 // 수출입 로그 테이블 렌더링
-// 수출입 로그 테이블 렌더링
 function renderImportLogsTable() {
   const tbody = document.getElementById("import-logs-tbody") || document.getElementById("log-table-body");
   if (!tbody) return;
@@ -2774,6 +2773,7 @@ if (importForm) {
       alert("서버 통신 중 오류가 발생했습니다.");
     }
   });
+  showMyEconomyView();
 }
 
 // 검색어에 맞게 드롭다운 옵션 필터링
