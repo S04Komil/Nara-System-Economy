@@ -3873,4 +3873,126 @@ function sanitizeSignedIntegerInput(el) {
     el.value = val;
   }
 }
+  function formatSpecialSystems(systems = []) {
+  if (!Array.isArray(systems) || systems.length === 0) return "-";
+  return systems.join(", ");
+}
+
+function formatTonnage(tonnage) {
+  const num = Number(tonnage);
+  if (!Number.isFinite(num) || num <= 0) return "-";
+  return `${num.toLocaleString()}톤`;
+}
+
+function renderNavalFleetTable(ships = []) {
+  const tbody = document.getElementById("navalFleetTableBody");
+  if (!tbody) return;
+
+  if (!Array.isArray(ships) || ships.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6" style="padding: 28px; color: #6b7280; text-align: center;">
+          등록된 자국 군함이 없습니다.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = ships
+    .map((ship, index) => {
+      const shipId = ship.id ?? index;
+      const shipClass = escapeHtml(ship.shipClass || ship.name || "이름 없음");
+      const shipType = escapeHtml(ship.shipType || ship.type || "-");
+      const tonnageText = escapeHtml(formatTonnage(ship.tonnage));
+      const systemsText = escapeHtml(formatSpecialSystems(ship.specialSystems));
+      const countText = `${Number(ship.count) || 1}척`;
+
+      return `
+        <tr data-ship-id="${escapeHtml(String(shipId))}">
+          <td>${shipClass}</td>
+          <td>${shipType}</td>
+          <td>${tonnageText}</td>
+          <td>${systemsText}</td>
+          <td>${countText}</td>
+          <td>
+            <div class="fleet-action-group">
+              <button type="button" class="btn-fleet-edit" onclick="editNavalShip('${escapeJsArg(String(shipId))}')">수정</button>
+              <button type="button" class="btn-fleet-retire" onclick="retireNavalShip('${escapeJsArg(String(shipId))}')">퇴역</button>
+              <button type="button" class="btn-fleet-delete" onclick="deleteNavalShip('${escapeJsArg(String(shipId))}')">삭제</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+// 1. 수정: 세 번째 사진의 '해군 함정 전력 상세 등록 및 수정' 모달에 기존 데이터 바인딩
+function editNavalShip(shipId) {
+  const ships = getNavalShipsList();
+  const target = ships.find((s, idx) => String(s.id ?? idx) === String(shipId));
+  if (!target) return;
+
+  // 기존 함정 상세 등록/수정 모달의 입력 요소 ID에 맞게 연결하세요.
+  if (typeof openNavalShipModal === "function") {
+    openNavalShipModal(target);
+  } else {
+    alert(`"${target.shipClass || target.name}" 함정 수정 모달을 엽니다.`);
+  }
+}
+
+// 2. 퇴역: 보유 함정을 퇴역 처리 (예: 퇴역 목록 이동 또는 보유 대수 차감/상태 변경)
+function retireNavalShip(shipId) {
+  const ships = getNavalShipsList();
+  const idx = ships.findIndex((s, i) => String(s.id ?? i) === String(shipId));
+  if (idx === -1) return;
+
+  const target = ships[idx];
+  const shipName = target.shipClass || target.name || "해당 함정";
+
+  if (!confirm(`"${shipName}" 함정을 퇴역 처리하시겠습니까?`)) return;
+
+  // 필요에 따라 retiredShips 배열 기록 또는 목록에서 제거/보유수 감소 로직을 적용하세요.
+  ships.splice(idx, 1);
+  saveNavalShipsList(ships, { action: "retire", ship: target });
+  renderNavalFleetTable(ships);
+}
+
+// 3. 삭제: 목록에서 즉시 삭제
+function deleteNavalShip(shipId) {
+  const ships = getNavalShipsList();
+  const idx = ships.findIndex((s, i) => String(s.id ?? i) === String(shipId));
+  if (idx === -1) return;
+
+  const target = ships[idx];
+  const shipName = target.shipClass || target.name || "해당 함정";
+
+  if (!confirm(`"${shipName}" 함정 데이터를 삭제하시겠습니까?`)) return;
+
+  ships.splice(idx, 1);
+  saveNavalShipsList(ships, { action: "delete", ship: target });
+  renderNavalFleetTable(ships);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function escapeJsArg(str) {
+  return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+  // 표 맨 아래 + 버튼 클릭: 신규 등록 모달 열기
+function openNewNavalShip() {
+  if (typeof openNavalShipModal === "function") {
+    openNavalShipModal(null); // null 또는 빈 객체 전달 시 신규 등록 모드로 동작
+  } else {
+    alert("해군 함정 전력 상세 등록 모달을 엽니다.");
+  }
+}
 });
