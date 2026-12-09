@@ -1223,6 +1223,36 @@
         <button type="button" onclick="closeNavyEditModal()" style="padding: 10px 20px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">취소</button>
       </div>
     </form>
+    <div id="navalFleetModal" class="modal-overlay" style="display: none;">
+      <div class="modal-box fleet-list-modal">
+        <button type="button" class="modal-close-btn" onclick="closeNavalFleetModal()">&times;</button>
+        <h2 class="fleet-list-title">자국 등록 군함 목록</h2>
+    
+        <div class="fleet-table-wrap">
+          <table class="fleet-manage-table">
+            <thead>
+              <tr>
+                <th>함급명</th>
+                <th>함종</th>
+                <th>만재배수량</th>
+                <th>특수 체계</th>
+                <th>보유 대수</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="navalFleetTableBody">
+              <!-- JS로 동적 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+    
+        <div class="fleet-add-row">
+          <button type="button" class="btn-fleet-add-plus" onclick="openNewNavalShip()" aria-label="신규 군함 등록">
+            +
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
   <script src="script.js"></script>
