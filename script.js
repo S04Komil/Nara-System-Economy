@@ -3207,7 +3207,7 @@ async function sendArmyDataToServer() {
 function openArmyEditModal() {
   const modal = document.getElementById('army-edit-modal');
   if (modal) modal.style.display = 'flex';
-  loadAndDisplayMyArmyEquipment(); // 모달을 열 때 보유수 동기화 함수 호출
+  (); // 모달을 열 때 보유수 동기화 함수 호출
 }
 
 function closeArmyEditModal() {
