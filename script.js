@@ -3917,7 +3917,7 @@ function renderNavalFleetTable(ships = []) {
           <td>${countText}</td>
           <td>
             <div class="fleet-action-group">
-              <button type="button" class="btn-fleet-edit" onclick="openNewNavyEditModal('${escapeJsArg(String(shipId))}')">수정</button>
+              <button type="button" class="btn-fleet-edit" onclick="openNewNavyEditModal('${escapeJsArg(String(shipClass))}')">수정</button>
             </div>
           </td>
         </tr>
