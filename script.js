@@ -3917,7 +3917,7 @@ function renderNavalFleetTable(ships = []) {
           <td>${countText}</td>
           <td>
             <div class="fleet-action-group">
-              <button type="button" class="btn-fleet-edit" onclick="editNavalShip('${escapeJsArg(String(shipId))}')">수정</button>
+              <button type="button" class="btn-fleet-edit" onclick="openNewNavyEditModal('${escapeJsArg(String(shipId))}')">수정</button>
             </div>
           </td>
         </tr>
@@ -3925,18 +3925,26 @@ function renderNavalFleetTable(ships = []) {
     })
     .join("");
 }
+function openNewNavyEditModal(shipClass) {
+  const classInput = document.getElementById("edit-navy-class-name");
+  if (classInput) {
+    classInput.value = shipClass ? String(shipClass).trim() : "";
+  }
 
-function editNavalShip(shipId) {
-  const ships = getNavalShipsList();
-  const target = ships.find((s, idx) => String(s.id ?? idx) === String(shipId));
-  if (!target) return;
-
-  if (typeof openNavalShipModal === "function") {
-    openNavalShipModal(target);
-  } else if (typeof openNavyEditModal === "function") {
+  if (typeof openNavyEditModal === "function") {
     openNavyEditModal();
   }
+
+  if (classInput && shipClass) {
+    classInput.dispatchEvent(new Event("change", { bubbles: true }));
+    classInput.dispatchEvent(new Event("blur", { bubbles: true }));
+    if (typeof checkAndFillNavyClassData === "function") {
+      checkAndFillNavyClassData();
+    }
+  }
 }
+
+window.openNewNavyEditModal = openNewNavyEditModal;
 
 function escapeHtml(str) {
   return String(str)
@@ -3949,14 +3957,6 @@ function escapeHtml(str) {
 
 function escapeJsArg(str) {
   return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
-
-function openNewNavalShip() {
-  if (typeof openNavalShipModal === "function") {
-    openNavalShipModal(null);
-  } else if (typeof openNavyEditModal === "function") {
-    openNavyEditModal();
-  }
 }
 
 function getNavalShipsList() {
@@ -4036,6 +4036,4 @@ async function openNavalFleetManageModal() {
 
 window.openNavalFleetManageModal = openNavalFleetManageModal;
 window.openNavalShipModal = openNavalShipModal;
-window.editNavalShip = editNavalShip;
-window.openNewNavalShip = openNewNavalShip;
 });
