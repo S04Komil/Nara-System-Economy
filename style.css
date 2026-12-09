@@ -1524,3 +1524,101 @@ nav {
   background-color: #e5e7eb;
   border-color: #9ca3af;
 }
+.fleet-list-modal {
+  max-width: 820px;
+  width: 95%;
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2937;
+  position: relative;
+}
+
+.fleet-list-title {
+  margin: 0 0 22px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3545;
+}
+
+.fleet-table-wrap {
+  overflow-x: auto;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.fleet-manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.fleet-manage-table thead th {
+  padding: 12px 14px;
+  font-weight: 700;
+  color: #2c3545;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.fleet-manage-table thead th:first-child {
+  text-align: left;
+}
+
+.fleet-manage-table tbody td {
+  padding: 14px 14px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+  text-align: center;
+  color: #374151;
+}
+
+.fleet-manage-table tbody td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.fleet-action-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.btn-fleet-edit,
+.btn-fleet-retire,
+.btn-fleet-delete {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.btn-fleet-edit:hover,
+.btn-fleet-retire:hover,
+.btn-fleet-delete:hover {
+  opacity: 0.88;
+}
+
+/* 수정: 파란색 계열 */
+.btn-fleet-edit {
+  background-color: #2563eb;
+}
+
+/* 퇴역: 주황/호박색 계열 */
+.btn-fleet-retire {
+  background-color: #d97706;
+}
+
+/* 삭제: 빨간색 계열 (첫 번째 사진 스타일) */
+.btn-fleet-delete {
+  background-color: #dc3545;
+}
