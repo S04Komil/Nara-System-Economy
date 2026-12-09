@@ -3995,14 +3995,83 @@ function openNewNavalShip() {
     alert("해군 함정 전력 상세 등록 모달을 엽니다.");
   }
 }
-  function openNavalFleetManageModal() {
-  const modal = document.getElementById("navalFleetModal");
-  if (modal) {
-    modal.style.display = "flex"; // 프로젝트의 모달 표시 방식에 맞춰 조정
+window.openNavalFleetManageModal = openNavalFleetManageModal;
+// 자국 군함 목록 추출 (globalNavyData 기준)
+function getNavalShipsList() {
+  const myCountry = currentUser && currentUser.country ? cleanName(currentUser.country) : "";
+  if (!myCountry || !Array.isArray(globalNavyData)) return [];
+
+  return globalNavyData
+    .map((row, idx) => {
+      const rowCountry = cleanName(row["국가명"] || row["국가"] || "");
+      if (rowCountry !== myCountry) return null;
+
+      const systems = [];
+      const isOn = (v) => ["O", "TRUE", "Y", "1"].includes(String(v || "").trim().toUpperCase());
+      if (isOn(row["이지스"])) systems.push("이지스 시스템");
+      if (isOn(row["핵추진"])) systems.push("핵추진");
+      if (isOn(row["VLS"])) systems.push("VLS");
+
+      return {
+        id: row.id ?? `${row["함급명"] || "ship"}_${idx}`,
+        raw: row,
+        shipClass: String(row["함급명"] || "").trim(),
+        shipType: String(row["함종"] || "-").trim(),
+        tonnage: parseNumber(row["톤수"]),
+        specialSystems: systems,
+        count: parseInt(row["대수"], 10) || 0
+      };
+    })
+    .filter(Boolean);
+}
+
+// 기존 #navy-edit-modal을 신규 등록 또는 수정 모드로 열기
+function openNavalShipModal(ship = null) {
+  openNavyEditModal();
+
+  const classInput = document.getElementById("edit-navy-class-name");
+  const typeSelect = document.getElementById("select-navy-type");
+  const tonsInput = document.getElementById("edit-navy-tons");
+  const aegisCheck = document.getElementById("check-navy-aegis");
+  const nuclearCheck = document.getElementById("check-navy-nuclear");
+  const vlsCheck = document.getElementById("check-navy-vls");
+  const countInput = document.getElementById("edit-navy-count");
+
+  if (!ship) {
+    // 신규 등록(+) 모드 초기화
+    if (classInput) classInput.value = "";
+    if (typeSelect && typeSelect.options.length > 0) typeSelect.selectedIndex = 0;
+    if (tonsInput) tonsInput.value = "";
+    if (aegisCheck) aegisCheck.checked = false;
+    if (nuclearCheck) nuclearCheck.checked = false;
+    if (vlsCheck) vlsCheck.checked = false;
+    if (countInput) countInput.value = 1;
+    return;
   }
 
-  const ships = typeof getNavalShipsList === "function" ? getNavalShipsList() : [];
-  renderNavalFleetTable(ships);
+  const raw = ship.raw || ship;
+  const isOn = (v) => ["O", "TRUE", "Y", "1"].includes(String(v || "").trim().toUpperCase());
+
+  if (classInput) classInput.value = raw["함급명"] || ship.shipClass || "";
+  if (typeSelect && (raw["함종"] || ship.shipType)) typeSelect.value = raw["함종"] || ship.shipType;
+  if (tonsInput) tonsInput.value = raw["톤수"] ?? ship.tonnage ?? "";
+  if (aegisCheck) aegisCheck.checked = isOn(raw["이지스"]) || ship.specialSystems?.includes("이지스 시스템");
+  if (nuclearCheck) nuclearCheck.checked = isOn(raw["핵추진"]) || ship.specialSystems?.includes("핵추진");
+  if (vlsCheck) vlsCheck.checked = isOn(raw["VLS"]) || ship.specialSystems?.includes("VLS");
+  if (countInput) countInput.value = raw["대수"] ?? ship.count ?? 0;
+}
+
+// 모달 열 때 데이터가 아직 비어 있으면 loadMainData() 후 렌더링
+async function openNavalFleetManageModal() {
+  const modal = document.getElementById("navalFleetModal");
+  if (modal) modal.style.display = "flex";
+
+  if ((!Array.isArray(globalNavyData) || globalNavyData.length === 0) && typeof loadMainData === "function") {
+    await loadMainData();
+  }
+
+  renderNavalFleetTable(getNavalShipsList());
 }
 window.openNavalFleetManageModal = openNavalFleetManageModal;
+window.openNavalShipModal = openNavalShipModal;
 });
