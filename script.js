@@ -3995,4 +3995,14 @@ function openNewNavalShip() {
     alert("해군 함정 전력 상세 등록 모달을 엽니다.");
   }
 }
+  function openNavalFleetManageModal() {
+  const modal = document.getElementById("navalFleetModal");
+  if (modal) {
+    modal.style.display = "flex"; // 프로젝트의 모달 표시 방식에 맞춰 조정
+  }
+
+  const ships = typeof getNavalShipsList === "function" ? getNavalShipsList() : [];
+  renderNavalFleetTable(ships);
+}
+window.openNavalFleetManageModal = openNavalFleetManageModal;
 });
