@@ -1468,10 +1468,15 @@ window.addEventListener('DOMContentLoaded', initGoogleAuth);
     const growthRateEl = document.getElementById('my-growth-rate-display');
     const profitE1 = document.getElementById('my-profit-display');
     const nextGDP = document.getElementById('my-nextGDP');
+    const Instability = document.getElementById('fx-instability');
     if(profitE1) profitE1.innerText = formatMoney(parseNumber(myObj['최종순이익'] || myObj['순이익'])*10);
     if (treasuryEl) treasuryEl.innerText = formatMoney(parseNumber(myObj['국고'])*10);
     if (growthRateEl) growthRateEl.innerText = `${parseNumber(myObj['최종경제성장률'] || myObj['경제성장률']).toFixed(2)}%`;
     if (nextGDP) nextGDP.innerText = formatMoney(parseNumber(myObj['다음연도GDP'])*10);
+    if (Instability) {
+      const InstabilityVal = myObj['환율불안도'];
+      Instability.innerText = InstabilityVal !== undefined && InstabilityVal !== '' ? `${InstabilityVal}점` : '-';
+    }
 
     if (typeof loadMyInvestments === 'function') {
       loadMyInvestments();
